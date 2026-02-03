@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import styled, { ThemeProvider } from 'styled-components';
 import { useClickRef, ThemeModeType } from '@make-software/csprclick-ui';
 import ClickTopBar from './components/ClickTopBar';
-import { LandingBrief, SignedInBrief } from './components/GettingStarted';
 import Container from './components/container';
 import { Welcome } from './components/GettingStarted/components';
 import { AppTheme } from './settings/theme';
+import { LandingBrief } from './components/GettingStarted';
 
 const GettingStartedContainer = styled.div(({ theme }) =>
   theme.withMedia({
@@ -44,10 +44,7 @@ const App = () => {
         }
       />
       <Container>
-        <Welcome />
-        <GettingStartedContainer id={'getting-started'}>
-          {activeAccount ? <SignedInBrief /> : <LandingBrief />}
-        </GettingStartedContainer>
+        <LandingBrief />
       </Container>
     </ThemeProvider>
   );

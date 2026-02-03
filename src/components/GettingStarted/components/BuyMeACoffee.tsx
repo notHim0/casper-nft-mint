@@ -67,8 +67,7 @@ export const BuyMeACoffee = () => {
   const signAndSend = (tbs: object, sender: string) => {
     const onStatusUpdate = (status: string, data: any) => {
       console.log('STATUS UPDATE', status, data);
-      if(status === TransactionStatus.SENT)
-        setWaitingResponse(true);
+      if (status === TransactionStatus.SENT) setWaitingResponse(true);
     };
 
     clickRef
@@ -77,11 +76,14 @@ export const BuyMeACoffee = () => {
         setWaitingResponse(false);
         if (res?.transactionHash) {
           setTransactionHash(res.transactionHash);
-          alert('Transaction sent successfully: ' + res.transactionHash +
-                '\n Status: ' +
-                res.status +
-                '\n Timestamp: ' +
-                res.csprCloudTransaction.timestamp);
+          alert(
+            'Transaction sent successfully: ' +
+              res.transactionHash +
+              '\n Status: ' +
+              res.status +
+              '\n Timestamp: ' +
+              res.csprCloudTransaction.timestamp
+          );
         } else if (res?.cancelled) {
           alert('Sign cancelled');
         } else {
@@ -98,8 +100,8 @@ export const BuyMeACoffee = () => {
     <>
       <Section>
         <span>
-          Your application will often need to send transactions to the Casper Network. Let&apos;s illustrate this with a
-          simple example: buying Alice a coffee using testnet CSPR tokens.
+          Your application will often need to send transactions to the Casper Network. Let&apos;s
+          illustrate this with a simple example: buying Alice a coffee using testnet CSPR tokens.
         </span>
 
         <ol>
@@ -107,8 +109,12 @@ export const BuyMeACoffee = () => {
             <b>Build the transaction</b>
             <p>
               First, construct a transfer transaction. The
-              <em>casper-js-sdk</em> is included in this template to help you with this step.
-              Refer to the official <a href={'https://casper-ecosystem.github.io/casper-js-sdk/'}>Casper SDK documentation</a> for more detailed usage and examples.
+              <em>casper-js-sdk</em> is included in this template to help you with this step. Refer
+              to the official{' '}
+              <a href={'https://casper-ecosystem.github.io/casper-js-sdk/'}>
+                Casper SDK documentation
+              </a>{' '}
+              for more detailed usage and examples.
             </p>
           </li>
 
@@ -127,25 +133,35 @@ export const BuyMeACoffee = () => {
             <b>Handle responses</b>
             <p>Your application should be prepared to handle all possible outcomes:</p>
             <ul>
-              <li><strong>Success:</strong> The transaction was sent and you receive a transaction hash.</li>
-              <li><strong>User rejection:</strong> The user declined to sign the transaction.</li>
-              <li><strong>Network rejection:</strong> The Casper node rejected the transaction.</li>
+              <li>
+                <strong>Success:</strong> The transaction was sent and you receive a transaction
+                hash.
+              </li>
+              <li>
+                <strong>User rejection:</strong> The user declined to sign the transaction.
+              </li>
+              <li>
+                <strong>Network rejection:</strong> The Casper node rejected the transaction.
+              </li>
             </ul>
-            <p>You can handle responses using the <code>.then()</code> and <code>.catch()</code> blocks, or use the status updates as explained in the next step.</p>
+            <p>
+              You can handle responses using the <code>.then()</code> and <code>.catch()</code>{' '}
+              blocks, or use the status updates as explained in the next step.
+            </p>
           </li>
 
           <li>
             <b>(Optional) Track transaction status</b>
             <p>
-              The <code>.send()</code> method accepts an optional callback function as its second argument.
-              This callback receives <strong>transaction status updates</strong> while the transaction is being executed, enabling you to:
+              The <code>.send()</code> method accepts an optional callback function as its second
+              argument. This callback receives <strong>transaction status updates</strong> while the
+              transaction is being executed, enabling you to:
             </p>
             <ul>
               <li>Show progress indicators in your UI (e.g., “Transaction pending…”)</li>
               <li>Update users when the transaction is confirmed or fails</li>
               <li>Provide richer feedback beyond just the final outcome</li>
             </ul>
-
           </li>
         </ol>
       </Section>
@@ -226,13 +242,12 @@ clickRef.send(transaction, sender, onStatusUpdate)
           <a
             href={`${clickRef?.appSettings?.csprlive_url}deploy/${transactionHash}`}
             target="_blank"
-            rel="noreferrer"
-          >
+            rel="noreferrer">
             Check transfer status on CSPR.live
           </a>
         )}
         {waitingResponse && (
-          <span className='listening-notice'>Listening for transaction processing messages...</span>
+          <span className="listening-notice">Listening for transaction processing messages...</span>
         )}
       </Section>
     </>
